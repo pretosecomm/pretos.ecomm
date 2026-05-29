@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pretos.ecomm Liderança Negra no E-commerce</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --cream: #F5F0E8;
+      --white: #FFFFFF;
+      --gray: #2a2a2a;
+      --accent: #FF4D00;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--cream);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 0.6rem 1.4rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 3rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(12rem, 28vw, 26rem);
+      color: rgba(201,168,76,0.04);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.02em;
+      z-index: 0;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      color: var(--white);
+      z-index: 1;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: rgba(245,240,232,0.7);
+      max-width: 600px;
+      margin-top: 2rem;
+      z-index: 1;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      z-index: 1;
+      position: relative;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .btn-primary {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--gold);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.3);
+    }
+
+    .btn-ghost {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: transparent;
+      border: 1px solid rgba(245,240,232,0.3);
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-line {
+      position: absolute;
+      bottom: 0; left: 3rem;
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      opacity: 0;
+      animation: fadeUp 1s ease 1.2s forwards;
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .stat {
+      padding: 3rem;
+      border-right: 1px solid rgba(201,168,76,0.2);
+      text-align: center;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.5);
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── MISSION ── */
+    .mission {
+      padding: 8rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .mission-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .mission h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1;
+      color: var(--white);
+      margin-bottom: 2rem;
+    }
+
+    .mission p {
+      color: rgba(245,240,232,0.65);
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .mission-visual {
+      position: relative;
+      height: 200px;
+    }
+
+    .mission-box {
+      position: absolute;
+      background: var(--gray);
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .mission-box.big {
+      width: 75%;
+      height: 75%;
+      top: 0; right: 0;
+      background: linear-gradient(135deg, #1a1a1a 0%, #111 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mission-box.big::after { content: ''; }
+
+    .mission-box.small {
+      width: 45%;
+      height: 45%;
+      bottom: auto; top: 0; left: 0;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 1.5rem;
+    }
+
+    .mission-box.small span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .mission-box.small p {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--black);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ── PILLARS ── */
+    .pillars {
+      padding: 6rem 3rem;
+      background: var(--gray);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: rgba(245,240,232,0.4);
+      max-width: 280px;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      background: rgba(201,168,76,0.15);
+    }
+
+    .pillar {
+      background: var(--gray);
+      padding: 2.5rem;
+      transition: background 0.3s;
+    }
+    .pillar:hover { background: #333; }
+
+    .pillar-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(201,168,76,0.2);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .pillar h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: rgba(245,240,232,0.5);
+      line-height: 1.7;
+    }
+
+    /* ── FORM ── */
+    .form-section {
+      padding: 8rem 3rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--gold);
+    }
+
+    .form-section::before {
+      content: 'CADASTRE-SE';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 20vw, 18rem);
+      color: rgba(0,0,0,0.06);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .form-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-header {
+      margin-bottom: 3rem;
+    }
+
+    .form-header .form-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .form-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      color: var(--white);
+      line-height: 0.95;
+    }
+
+    .form-header h2 span { color: var(--black); }
+
+    .form-header p {
+      color: rgba(0,0,0,0.6);
+      margin-top: 1rem;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    .form-group label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #3a3a3a;
+      font-weight: 700;
+    }
+
+    .form-group input {
+      background: rgba(0,0,0,0.12);
+      border: 1px solid rgba(0,0,0,0.2);
+      color: var(--white);
+      padding: 1rem 1.2rem;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+      width: 100%;
+    }
+
+    .form-group input:focus {
+      border-color: var(--black);
+      background: rgba(0,0,0,0.2);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    .form-submit {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--black);
+      border: none;
+      padding: 1.2rem 3rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #222;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: rgba(0,0,0,0.45);
+      line-height: 1.5;
+    }
+
+    /* ── SUCCESS ── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 3rem;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .success-msg.visible { display: block; }
+
+    .success-msg h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-msg p {
+      color: rgba(245,240,232,0.6);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.25);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero { padding: 8rem 1.5rem 4rem; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(201,168,76,0.2); }
+      .stat:last-child { border-bottom: none; }
+      .mission { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      .mission-visual { height: 280px; }
+      .pillars { padding: 4rem 1.5rem; }
+      .form-section { padding: 5rem 1.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Pretos.ecomm</div>
+    <a href="#cadastro" class="nav-cta">Quero participar</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">PRETOS</div>
+    <p class="hero-tag">Comunidade · E-commerce · Liderança</p>
+    <h1>
+      Pretos<br>
+      <span>no topo</span>
+      do ecomm
+    </h1>
+    <p class="hero-sub">
+      Criando e ampliando espaços para que pessoas negras ocupem cargos de liderança e decisão em todo o ecossistema de e-commerce.
+    </p>
+    <div class="hero-actions">
+      <a href="#cadastro" class="btn-primary">Fazer parte agora</a>
+      <a href="#missao" class="btn-ghost">Nossa missão</a>
+    </div>
+    <div class="hero-line"></div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-num">R$1,73tri</div>
+      <div class="stat-label">movimentados por ano na economia por pequenos negócios da população negra</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">56,7%</div>
+      <div class="stat-label">da população do país é negra</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">33%</div>
+      <div class="stat-label">apenas 33% dos cargos de direção são ocupados por pessoas negras</div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-section" id="cadastro">
+    <div class="form-wrapper">
+      <div class="form-header">
+        <span class="form-tag">Faça parte</span>
+        <h2>O topo<br><span>é seu lugar.</span></h2>
+        <p>Preencha o formulário abaixo e entre para a comunidade que está mudando o jogo no e-commerce brasileiro.</p>
+      </div>
+
+      <div id="form-container">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" placeholder="Seu nome" required />
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp</label>
+            <input type="tel" id="whatsapp" placeholder="(11) 99999-9999" />
+          </div>
+          <div class="form-group">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" placeholder="São Paulo, SP" />
+          </div>
+          <div class="form-group full">
+            <label for="empresa">Empresa / Área de atuação</label>
+            <input type="text" id="empresa" placeholder="Ex: Gerente de E-commerce na Empresa X" />
+          </div>
+          <div class="form-group full">
+            <label for="linkedin">LinkedIn</label>
+            <input type="url" id="linkedin" placeholder="https://linkedin.com/in/seuperfil" />
+          </div>
+        </div>
+
+        <div class="form-submit">
+          <button class="btn-submit" onclick="handleSubmit()">Quero fazer parte →</button>
+          <p class="form-note">Seus dados são usados apenas para<br>contato pela comunidade Pretos.ecomm.</p>
+        </div>
+      </div>
+
+      <div class="success-msg" id="success">
+        <h3>Bem-vindo(a) à comunidade! 🖤</h3>
+        <p>Recebemos seu cadastro. Em breve entraremos em contato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="mission" id="missao">
+    <div class="mission-content">
+      <p class="mission-label">Nossa missão</p>
+      <h2>Fomentar.<br>Desenvolver.<br>Posicionar.</h2>
+      <p>
+        Nascemos para fomentar, desenvolver e posicionar profissionais e empreendedores pretos no topo do mercado. Atuamos dentro de grandes empresas, com sellers nas plataformas, em incubadoras, gateways de pagamento e demais segmentos do setor.
+        <br><br>
+        Pavimentamos o caminho para a tomada de decisão e conectamos talentos às melhores oportunidades e plataformas.
+      </p>
+    </div>
+    <div class="mission-visual">
+      <div class="mission-box small">
+        <span>2025</span>
+        <p>É hora de liderar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="pillars">
+    <div class="section-header">
+      <h2>O que<br>oferecemos</h2>
+      <p>Quatro pilares que constroem o caminho até o topo.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Desenvolvimento</h3>
+        <p>Capacitação técnica e estratégica para profissionais e empreendedores negros em todas as frentes do e-commerce.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Conexões</h3>
+        <p>Network com executivos, founders e tomadores de decisão do maior ecossistema de comércio digital do país.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Oportunidades</h3>
+        <p>Acesso a vagas, contratos e parcerias exclusivas em grandes empresas, marketplaces e fintechs.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>Representatividade</h3>
+        <p>Visibilidade e posicionamento de talentos negros como referência no mercado de e-commerce.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">Pretos.ecomm</div>
+    <p>© 2025 Pretos.ecomm. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // WhatsApp mask
+    const wppInput = document.getElementById('whatsapp');
+    if (wppInput) {
+      wppInput.addEventListener('input', function() {
+        let v = this.value.replace(/\D/g,'');
+        if (v.length > 11) v = v.slice(0,11);
+        if (v.length > 6) v = '(' + v.slice(0,2) + ') ' + v.slice(2,7) + '-' + v.slice(7);
+        else if (v.length > 2) v = '(' + v.slice(0,2) + ') ' + v.slice(2);
+        else if (v.length > 0) v = '(' + v;
+        this.value = v;
+      });
+    }
+
+    function handleSubmit() {
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!nome || !email) {
+        alert('Por favor, preencha pelo menos nome e e-mail.');
+        return;
+      }
+      // Aqui você pode integrar com um serviço como Formspree, Make, ou Notion API
+      // Por enquanto, exibe a mensagem de sucesso
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('success').classList.add('visible');
+    }
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.pillar, .stat, .mission-content').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
